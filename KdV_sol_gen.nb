@@ -1,0 +1,293 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     11701,        285]
+NotebookOptionsPosition[     11220,        268]
+NotebookOutlinePosition[     11613,        284]
+CellTagsIndexPosition[     11570,        281]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Block", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"sol", ",", 
+       RowBox[{"xMin", "=", 
+        RowBox[{"-", "15"}]}], ",", 
+       RowBox[{"xMax", "=", "15"}], ",", "tRange"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"tRange", "=", 
+       RowBox[{"{", 
+        RowBox[{"tMin", ",", "tMax"}], "}"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Exact", " ", "1"}], "-", 
+         RowBox[{"soliton", " ", "satisfying", " ", "u"}]}], ",", "u_x", ",", 
+        
+        RowBox[{"u_xx", "\[RightArrow]", 
+         RowBox[{"0", " ", "as", " ", "x"}], "\[RightArrow]", 
+         RowBox[{"\[PlusMinus]", "\[Infinity]"}]}]}], "*)"}], 
+      RowBox[{
+       RowBox[{"sol", "[", 
+        RowBox[{"x_", ",", "t_"}], "]"}], ":=", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"c", "/", "2"}], ")"}], " ", 
+        RowBox[{
+         RowBox[{"Sech", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"Sqrt", "[", "c", "]"}], "/", "2"}], " ", 
+           RowBox[{"(", 
+            RowBox[{"x", "-", 
+             RowBox[{"c", "*", "t"}], "-", "x0"}], ")"}]}], "]"}], "^", 
+         "2"}]}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Row", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Plot", "[", 
+          RowBox[{
+           RowBox[{"sol", "[", 
+            RowBox[{"x", ",", "tVal"}], "]"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"x", ",", "xMin", ",", "xMax"}], "}"}], ",", 
+           RowBox[{"PlotLabel", "->", 
+            RowBox[{"Style", "[", 
+             RowBox[{
+              RowBox[{"\"\<u(x,t) at t = \>\"", "<>", 
+               RowBox[{"ToString", "[", "tVal", "]"}]}], ",", "14", ",", 
+              "Bold"}], "]"}]}], ",", 
+           RowBox[{"AxesLabel", "->", 
+            RowBox[{"{", 
+             RowBox[{"\"\<x\>\"", ",", "\"\<u\>\""}], "}"}]}], ",", 
+           RowBox[{"PlotRange", "->", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "0.3"}], ",", 
+              RowBox[{"c", "/", "1.8"}]}], "}"}]}], ",", 
+           RowBox[{"PlotStyle", "->", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"Thickness", "[", "0.004", "]"}], ",", 
+              RowBox[{"RGBColor", "[", 
+               RowBox[{"0.1", ",", "0.55", ",", "0.9"}], "]"}]}], "}"}]}], ",", 
+           RowBox[{"Filling", "->", "Axis"}], ",", 
+           RowBox[{"FillingStyle", "->", 
+            RowBox[{"Directive", "[", 
+             RowBox[{
+              RowBox[{"Opacity", "[", "0.15", "]"}], ",", "Blue"}], "]"}]}], ",", 
+           RowBox[{"ImageSize", "->", "420"}]}], "]"}], ",", 
+         RowBox[{"Plot3D", "[", 
+          RowBox[{
+           RowBox[{"sol", "[", 
+            RowBox[{"x", ",", "t"}], "]"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"x", ",", "xMin", ",", "xMax"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"t", ",", "tMin", ",", "tMax"}], "}"}], ",", 
+           RowBox[{"PlotLabel", "->", 
+            RowBox[{"Style", "[", 
+             
+             RowBox[{"\"\<u(x,t) space-time surface\>\"", ",", "14", ",", 
+              "Bold"}], "]"}]}], ",", 
+           RowBox[{"AxesLabel", "->", 
+            RowBox[{"{", 
+             RowBox[{"\"\<x\>\"", ",", "\"\<t\>\"", ",", "\"\<u\>\""}], 
+             "}"}]}], ",", 
+           RowBox[{"PlotRange", "->", "All"}], ",", 
+           RowBox[{"ColorFunction", "->", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"ColorData", "[", "\"\<DarkRainbow\>\"", "]"}], "[", 
+               "#3", "]"}], "&"}], ")"}]}], ",", 
+           RowBox[{"Mesh", "->", "20"}], ",", 
+           RowBox[{"PlotPoints", "->", "60"}], ",", 
+           RowBox[{"ImageSize", "->", "420"}]}], "]"}]}], "}"}], "]"}]}]}], 
+    "]"}], ",", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{
+       RowBox[{"Sliders", "--"}], "--"}]}]}], "*)"}], 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"c", ",", "2", ",", "\"\<c   wave speed\>\""}], "}"}], ",", 
+     "0.2", ",", "8", ",", "0.1", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"x0", ",", "0", ",", "\"\<x\:2080  initial position\>\""}], 
+      "}"}], ",", 
+     RowBox[{"-", "10"}], ",", "10", ",", "0.5", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"tVal", ",", "0", ",", "\"\<t   view time\>\""}], "}"}], ",", 
+     RowBox[{"-", "6"}], ",", "6", ",", "0.1", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"tMin", ",", 
+       RowBox[{"-", "6"}], ",", "\"\<t_min\>\""}], "}"}], ",", 
+     RowBox[{"-", "10"}], ",", "0", ",", "0.5", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"tMax", ",", "6", ",", "\"\<t_max\>\""}], "}"}], ",", "0", ",", 
+     "10", ",", "0.5", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{
+       RowBox[{"Layout", "--"}], "--"}]}]}], "*)"}], 
+   RowBox[{"ControlPlacement", "->", "Left"}], ",", 
+   RowBox[{"AutorunSequencing", "->", 
+    RowBox[{"{", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", "30"}], "}"}], "}"}]}], ",", 
+   RowBox[{"SaveDefinitions", "->", "True"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.9855943322926693`*^9, 3.985594332295114*^9}, 
+   3.985594474228969*^9, {3.9855946317205772`*^9, 3.985594642107559*^9}, {
+   3.985594715808618*^9, 
+   3.9855947234444227`*^9}},ExpressionUUID->"e312cefa-e9cb-4806-8f13-\
+9fcf8a6d6e2a"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`c$$ = 2., $CellContext`tMax$$ = 
+    6, $CellContext`tMin$$ = -6, $CellContext`tVal$$ = 0, $CellContext`x0$$ = 
+    0, Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`c$$], 2, "c   wave speed"}, 0.2, 8, 0.1, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`x0$$], 0, "x\:2080  initial position"}, -10, 10, 0.5,
+       ControlType -> Manipulator}, {{
+       Hold[$CellContext`tVal$$], 0, "t   view time"}, -6, 6, 0.1, 
+      ControlType -> Manipulator}, {{
+       Hold[$CellContext`tMin$$], -6, "t_min"}, -10, 0, 0.5, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`tMax$$], 6, "t_max"}, 0, 10, 0.5, ControlType -> 
+      Manipulator}}, Typeset`size$$ = {
+    420.5, {512.1553180005122, 145.29617879062118`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = False, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`c$$ = 2, $CellContext`tMax$$ = 
+        6, $CellContext`tMin$$ = -6, $CellContext`tVal$$ = 
+        0, $CellContext`x0$$ = 0}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Block[{$CellContext`sol, $CellContext`xMin = -15, $CellContext`xMax = 
+         15, $CellContext`tRange}, $CellContext`tRange = \
+{$CellContext`tMin$$, $CellContext`tMax$$}; $CellContext`sol[
+           Pattern[$CellContext`x$, 
+            Blank[]], 
+           Pattern[$CellContext`t$, 
+            Blank[]]] := ($CellContext`c$$/2) 
+          Sech[(Sqrt[$CellContext`c$$]/
+              2) ($CellContext`x$ - $CellContext`c$$ $CellContext`t$ - \
+$CellContext`x0$$)]^2; Row[{
+           Plot[
+            $CellContext`sol[$CellContext`x, $CellContext`tVal$$], \
+{$CellContext`x, $CellContext`xMin, $CellContext`xMax}, PlotLabel -> 
+            Style["u(x,t) at t = " <> ToString[$CellContext`tVal$$], 14, 
+              Bold], AxesLabel -> {"x", "u"}, 
+            PlotRange -> {-0.3, $CellContext`c$$/1.8}, PlotStyle -> {
+              Thickness[0.004], 
+              RGBColor[0.1, 0.55, 0.9]}, Filling -> Axis, FillingStyle -> 
+            Directive[
+              Opacity[0.15], Blue], ImageSize -> 420], 
+           Plot3D[
+            $CellContext`sol[$CellContext`x, $CellContext`t], \
+{$CellContext`x, $CellContext`xMin, $CellContext`xMax}, {$CellContext`t, \
+$CellContext`tMin$$, $CellContext`tMax$$}, PlotLabel -> 
+            Style["u(x,t) space-time surface", 14, Bold], 
+            AxesLabel -> {"x", "t", "u"}, PlotRange -> All, 
+            ColorFunction -> (ColorData["DarkRainbow"][#3]& ), Mesh -> 20, 
+            PlotPoints -> 60, ImageSize -> 420]}]], 
+      "Specifications" :> {{{$CellContext`c$$, 2, "c   wave speed"}, 0.2, 8, 
+         0.1, Appearance -> 
+         "Labeled"}, {{$CellContext`x0$$, 0, 
+          "x\:2080  initial position"}, -10, 10, 0.5, Appearance -> 
+         "Labeled"}, {{$CellContext`tVal$$, 0, "t   view time"}, -6, 6, 0.1, 
+         Appearance -> "Labeled"}, {{$CellContext`tMin$$, -6, "t_min"}, -10, 
+         0, 0.5, Appearance -> "Labeled"}, {{$CellContext`tMax$$, 6, "t_max"},
+          0, 10, 0.5, Appearance -> "Labeled"}}, 
+      "Options" :> {ControlPlacement -> Left, AutorunSequencing -> {{1, 30}}},
+       "DefaultOptions" :> {}],
+     ImageSizeCache->{799.72095703125, {356.6302070137308, 362.3621406074808}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>($CellContext`sol = {{$CellContext`u[$CellContext`x, \
+$CellContext`t] -> ((-2) ((-2) C[1]^3 - C[2] + 
+            3 C[1]^3 
+             Tanh[$CellContext`x C[1] + $CellContext`t C[2] + C[3]]^2))/(3 
+          C[1])}}; Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.9855943382464533`*^9, 3.985594475724381*^9, 
+  3.9855946441020317`*^9},
+ CellLabel->"Out[65]=",ExpressionUUID->"2573835f-5bc5-406a-99d8-2e3611383173"]
+}, Open  ]]
+},
+WindowSize->{808, 734},
+WindowMargins->{{Automatic, 156}, {Automatic, 25}},
+FrontEndVersion->"14.3 for Mac OS X ARM (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"9cf8ee13-e93c-4bed-ac9d-1f18ec3ad511"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 5883, 153, 397, "Input",ExpressionUUID->"e312cefa-e9cb-4806-8f13-9fcf8a6d6e2a"],
+Cell[6462, 177, 4742, 88, 735, "Output",ExpressionUUID->"2573835f-5bc5-406a-99d8-2e3611383173"]
+}, Open  ]]
+}
+]
+*)
+
